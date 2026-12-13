@@ -10,7 +10,7 @@ A DeepSeek Harness (DSH) web-GUI plugin: adds an "Account" page to the settings 
 > npm package: `@ycet/dsh-account-usage`. The unscoped [`dsh-account-usage`](https://www.npmjs.com/package/dsh-account-usage) on npm is an unrelated project by another author — do not mix the two.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.6.2-blue.svg?style=for-the-badge)](package.json)
+[![Version](https://img.shields.io/badge/version-0.7.0-blue.svg?style=for-the-badge)](package.json)
 [![npm](https://img.shields.io/npm/v/%40ycet%2Fdsh-account-usage?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/@ycet/dsh-account-usage)
 [![DSH](https://img.shields.io/badge/DSH-0.1.0--rc.6%2B-purple.svg?style=for-the-badge)](https://github.com/deepseek-ai/deepseek-harness)
 
@@ -125,6 +125,9 @@ Quota progress bars and reset times for the three windows, plus the current peri
 | **Bilingual UI** | Full Chinese/English switching |
 
 > [!NOTE]
+> `0.7.0` adapts to the DSH 0.3.0 settings-page slot wrapper change: the official account section is now wrapped in a `[data-slot-item]` container instead of being a direct child of the `settings.section` outlet. The embed finder now descends to the first `<section>` while keeping the old direct-child fallback, fixing the plugin content disappearing from the settings page. **Client-side only** — for a local `link` install, refresh the page.
+
+> [!NOTE]
 > `0.6.2` unifies the DeepSeek balance display: the balance card on the Account page and the account-menu entry now read the balance snapshot from DSH's official account service (the same source as the official Settings → Account & balance page) and format it with the official **truncation** rule (4.589 → ¥4.58, not the rounded ¥4.59). If the official service is unavailable, the plugin falls back to its own platform-session data but keeps the same truncation rule. The "Limit (ref.): $12/$30/$60" text is removed from the three opencode go quota cards. **Both host and client changed** — a local `link` install needs a full quit and reopen of DSH plus a page refresh.
 
 > [!NOTE]
@@ -165,16 +168,16 @@ Quota progress bars and reset times for the three windows, plus the current peri
 
 ```sh
 # Option 1: install from npm (recommended; can be updated from the plugin page)
-dsh plugin --profile web add @ycet/dsh-account-usage@0.6.2
+dsh plugin --profile web add @ycet/dsh-account-usage@0.7.0
 
 # Option 2: install from a local source directory (development)
 dsh plugin --profile web add <absolute-path-to-plugin>
 
 # Option 3: install from GitHub (pinned to a release tag; requires git, no npm account)
-dsh plugin --profile web add "github:Ycet/dsh-account-usage#v0.6.2"
+dsh plugin --profile web add "github:Ycet/dsh-account-usage#v0.7.0"
 
 # Option 4: install from a Release asset (tarball; no git, no npm account)
-dsh plugin --profile web add "https://github.com/Ycet/dsh-account-usage/releases/download/v0.6.2/dsh-account-usage-0.6.2.tgz"
+dsh plugin --profile web add "https://github.com/Ycet/dsh-account-usage/releases/download/v0.7.0/dsh-account-usage-0.7.0.tgz"
 ```
 
 The package declares a `dsh.bundle` patch layer; `dsh plugin` merges the loader entry into the profile's bundle layer automatically — no manual editing of `cordis.patch.yml` required. Options 2–4 need no npm account; for the desktop app replace `--profile web` with `--profile desktop` (using the desktop-bundled CLI).

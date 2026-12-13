@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 async function loadClientBundle() {
@@ -142,4 +143,12 @@ test("fallback section follows official account registration and removal", async
   const active = slots.sectionRegistrations().filter((record) => !record.disposed);
   assert.equal(active.length, 1, "fallback should register again when official page disappears");
   assert.equal(active[0].spec.id, "account-usage");
+});
+
+test("account section finder supports the DSH 0.3 [data-slot-item] wrapper", () => {
+  const source = readFileSync(new URL("../client.js", import.meta.url), "utf8");
+  assert.ok(
+    source.includes('outlet.querySelector("[data-slot-item] section")'),
+    "finder must descend into the list-slot item wrapper"
+  );
 });

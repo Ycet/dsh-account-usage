@@ -10,7 +10,7 @@ DeepSeek Harness（DSH）网页界面插件：在设置面板新增「账户」�
 > npm 包名：`@ycet/dsh-account-usage`。npm 上同名的 [`dsh-account-usage`](https://www.npmjs.com/package/dsh-account-usage) 是另一个作者的独立项目，与本插件无关，请勿混装。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.6.2-blue.svg?style=for-the-badge)](package.json)
+[![Version](https://img.shields.io/badge/version-0.7.0-blue.svg?style=for-the-badge)](package.json)
 [![npm](https://img.shields.io/npm/v/%40ycet%2Fdsh-account-usage?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/@ycet/dsh-account-usage)
 [![DSH](https://img.shields.io/badge/DSH-0.1.0--rc.6%2B-purple.svg?style=for-the-badge)](https://github.com/deepseek-ai/deepseek-harness)
 
@@ -125,6 +125,9 @@ DeepSeek Harness（DSH）网页界面插件：在设置面板新增「账户」�
 | **双语言界面** | 完整的中英文切换支持 |
 
 > [!NOTE]
+> `0.7.0` 适配 DSH 0.3.0 设置页的 slot 包装变化：官方账号分区现在包在 `[data-slot-item]` 容器内，不再直接挂在 `settings.section` outlet 下；插件嵌入查找改为向下查找首个 `<section>`，同时保留旧版直接子节点兼容，修复设置页插件内容整体不显示的问题。**仅客户端改动**，本地 `link` 安装刷新页面即可。
+
+> [!NOTE]
 > `0.6.2` 统一 DeepSeek 余额口径：「账户」页的余额卡与账户菜单改为读取 DSH 官方账户服务的余额快照（与官方「设置 → 账号与余额」同源），并按官方页规则**截断**到 2 位小数（4.589 → ¥4.58，而不是四舍五入的 ¥4.59）；官方服务不可用时回退到插件自己的平台会话数据，但仍使用同一截断规则。同时移除 opencode go 三个额度卡上的「限额参考：$12/$30/$60」文字。**宿主与客户端均有改动**，本地 `link` 安装需完全退出并重开 DSH，并刷新页面。
 
 > [!NOTE]
@@ -167,16 +170,16 @@ DeepSeek Harness（DSH）网页界面插件：在设置面板新增「账户」�
 
 ```sh
 # 方式一：从 npm 安装（推荐，支持插件页一键更新）
-dsh plugin --profile web add @ycet/dsh-account-usage@0.6.2
+dsh plugin --profile web add @ycet/dsh-account-usage@0.7.0
 
 # 方式二：从本地源码安装（开发）
 dsh plugin --profile web add <absolute-path-to-plugin>
 
 # 方式三：从 GitHub 安装（锁定版本 tag，需本机有 git，无需 npm 账号）
-dsh plugin --profile web add "github:Ycet/dsh-account-usage#v0.6.2"
+dsh plugin --profile web add "github:Ycet/dsh-account-usage#v0.7.0"
 
 # 方式四：从 Release 资产安装（tarball，无需 git、无需 npm 账号）
-dsh plugin --profile web add "https://github.com/Ycet/dsh-account-usage/releases/download/v0.6.2/dsh-account-usage-0.6.2.tgz"
+dsh plugin --profile web add "https://github.com/Ycet/dsh-account-usage/releases/download/v0.7.0/dsh-account-usage-0.7.0.tgz"
 ```
 
 包声明了 `dsh.bundle` 补丁层，`dsh plugin` 会自动把加载项合入 profile 的 bundle 层，无需手动编辑 `cordis.patch.yml`。方式二～四均无需 npm 账号；桌面端把 `--profile web` 换成 `--profile desktop`（使用桌面端自带 CLI）。

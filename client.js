@@ -5211,8 +5211,15 @@ window.__ModuleLoader__.load({
         if (dialog === null) return null;
         const outlet = dialog.querySelector('[data-slot="settings.section"]');
         if (outlet === null) return null;
-        const section = Array.from(outlet.children).find((child) => child.tagName === "SECTION");
-        return section ?? null;
+        // DSH 0.3 起列表 slot 会为每个条目包一层 [data-slot-item]，
+        // 官方 AccountSection 不再直接挂在 outlet 下；这里向下查找首个 <section>，
+        // 同时保留旧版直接子节点的兼容路径。
+        const section =
+          outlet.querySelector("[data-slot-item] section") ??
+          outlet.querySelector("section") ??
+          Array.from(outlet.children).find((child) => child.tagName === "SECTION") ??
+          null;
+        return section;
       };
 
       const renderEmbeddedContent = () => {
